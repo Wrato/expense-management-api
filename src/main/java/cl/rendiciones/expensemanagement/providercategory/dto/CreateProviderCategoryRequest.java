@@ -1,0 +1,22 @@
+package cl.rendiciones.expensemanagement.providercategory.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public record CreateProviderCategoryRequest(
+
+        @NotBlank
+        @Size(max = 40)
+        @Pattern(
+                regexp = "^[A-Za-z0-9_]+$",
+                message = "El código solo permite letras, números y guiones bajos"
+        )
+        String code,
+
+        @NotBlank
+        @Size(max = 120)
+        String name
+
+) {
+}
