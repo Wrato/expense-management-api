@@ -1,0 +1,9 @@
+$kind: collection
+name: Rendiciones - Rendition API
+description: Uso local. Crea datos persistentes. Ejecutar en orden.
+variables:
+  baseUrl: http://localhost:8080
+  runId: ""
+  tenantId: ""
+  employeeId: ""
+  renditionId: ""

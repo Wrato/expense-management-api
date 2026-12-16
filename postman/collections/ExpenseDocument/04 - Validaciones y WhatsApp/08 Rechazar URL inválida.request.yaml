@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents/{{documentId}}/attachment"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"url":"https:sin-servidor"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('URL inválida rechazada', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 8000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/currencies"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "code": "{{currencyCode}}",
+      "name": "Sol peruano"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 409", () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 5000

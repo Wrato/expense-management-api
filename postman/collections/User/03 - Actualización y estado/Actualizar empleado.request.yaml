@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/{{userId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Juan",
+      "lastName": "Pérez actualizado",
+      "email": "employee-{{runId}}@example.com",
+      "username": "employee-{{runId}}",
+      "phoneE164": null,
+      "role": "EMPLOYEE"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{tenantId}},"employeeId":{{employeeId}},"title":"Viaje de trabajo","description":"Prueba"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Rendicion creada en DRAFT', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().status).to.eql('DRAFT'); });
+      if (pm.response.code === 201) pm.collectionVariables.set('renditionId', String(pm.response.json().id));
+    language: text/javascript
+order: 3000

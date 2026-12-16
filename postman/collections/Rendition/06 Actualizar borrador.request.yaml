@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions/{{renditionId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"title":"Viaje actualizado","description":"Actualizada"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Actualizada', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().title).to.eql('Viaje actualizado'); });
+    language: text/javascript
+order: 6000

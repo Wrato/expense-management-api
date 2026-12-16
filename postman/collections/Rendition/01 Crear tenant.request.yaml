@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tenants"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"legalName":"Rendicion {{runId}}"}'
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set('runId', Date.now().toString());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Tenant creado', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('tenantId', String(pm.response.json().id));
+    language: text/javascript
+order: 1000

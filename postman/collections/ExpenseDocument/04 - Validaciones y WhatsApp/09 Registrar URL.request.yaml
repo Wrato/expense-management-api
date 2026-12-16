@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents/{{documentId}}/attachment"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"url":"https://example.com/uno.pdf"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('URL registrada', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 9000

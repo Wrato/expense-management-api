@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/cost-centers/{{childId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"name": "Logistica actualizada"}'
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 15000

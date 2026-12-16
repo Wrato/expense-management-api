@@ -62,10 +62,10 @@ public class ExpenseDocument {
     @Column(name = "external_reference", length = 150)
     private String externalReference;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
+    @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
     protected ExpenseDocument() {
@@ -83,6 +83,7 @@ public class ExpenseDocument {
             BigDecimal vatAmount,
             String currencyCode,
             String description,
+            String documentType,
             String externalReference
     ) {
         ExpenseDocument document = new ExpenseDocument();
@@ -99,6 +100,7 @@ public class ExpenseDocument {
         document.currencyCode =
                 currencyCode == null ? "CLP" : currencyCode;
         document.description = description;
+        document.documentType = documentType;
         document.externalReference = externalReference;
 
         // El documento puede quedar incompleto tras la
@@ -107,6 +109,78 @@ public class ExpenseDocument {
         document.source = "WHATSAPP";
 
         return document;
+    }
+
+    public static ExpenseDocument createFromWeb(
+            Long tenantId,
+            Long employeeId,
+            Long providerId,
+            Long categoryId,
+            Long costCenterId,
+            String folio,
+            LocalDate issueDate,
+            BigDecimal totalAmount,
+            BigDecimal vatAmount,
+            String currencyCode,
+            String description,
+            String documentType
+    ) {
+        ExpenseDocument document = new ExpenseDocument();
+        document.tenantId = tenantId;
+        document.employeeId = employeeId;
+        document.providerId = providerId;
+        document.categoryId = categoryId;
+        document.costCenterId = costCenterId;
+        document.folio = folio;
+        document.issueDate = issueDate;
+        document.totalAmount = totalAmount;
+        document.vatAmount = vatAmount;
+        document.currencyCode = currencyCode;
+        document.description = description;
+        document.documentType = documentType;
+        document.status = "DRAFT";
+        document.source = "WEB";
+        return document;
+    }
+
+    public void update(
+            Long providerId,
+            Long categoryId,
+            Long costCenterId,
+            String folio,
+            LocalDate issueDate,
+            BigDecimal totalAmount,
+            BigDecimal vatAmount,
+            String currencyCode,
+            String description,
+            String documentType
+    ) {
+        this.providerId = providerId;
+        this.categoryId = categoryId;
+        this.costCenterId = costCenterId;
+        this.folio = folio;
+        this.issueDate = issueDate;
+        this.totalAmount = totalAmount;
+        this.vatAmount = vatAmount;
+        this.currencyCode = currencyCode;
+        this.description = description;
+        this.documentType = documentType;
+    }
+
+    public void changeStatus(String status) {
+        this.status = status;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        OffsetDateTime now = OffsetDateTime.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = OffsetDateTime.now();
     }
 
     public Long getId() {

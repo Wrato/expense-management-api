@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/providers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"legalName": "Sin RUT {{runId}}"}'
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 8000

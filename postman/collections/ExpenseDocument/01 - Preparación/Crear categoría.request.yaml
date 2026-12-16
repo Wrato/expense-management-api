@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/expense-categories"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"code":"DOC_{{runId}}","name":"Documentos {{runId}}","description":"Categoría de prueba"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('categoryId', String(pm.response.json().id));
+    language: text/javascript
+order: 3000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{tenantId}},"employeeId":{{employeeId}},"costCenterId":{{costCenterId}}}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Centro ajeno rechazado', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 5000

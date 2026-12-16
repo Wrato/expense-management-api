@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tenants"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("Listado contiene tenant creado", () => pm.expect(pm.response.json().some(t => String(t.id) === pm.collectionVariables.get("tenantId"))).to.eql(true));
+    language: text/javascript
+order: 2000

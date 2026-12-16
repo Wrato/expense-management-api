@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/providers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"taxId": "TEST-{{runId}}", "legalName": "Proveedor prueba {{runId}}", "categoryId": {{categoryId}}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) { const b = pm.response.json(); pm.collectionVariables.set("providerId", b.id); pm.test("Activo", () => pm.expect(b.active).to.eql(true)); }
+    language: text/javascript
+order: 2000

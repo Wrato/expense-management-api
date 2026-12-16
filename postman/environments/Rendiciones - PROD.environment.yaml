@@ -1,0 +1,5 @@
+name: Rendiciones - PROD
+values:
+  - key: baseUrl
+    value: http://iacognitivemodel.com/spring-api
+    enabled: true

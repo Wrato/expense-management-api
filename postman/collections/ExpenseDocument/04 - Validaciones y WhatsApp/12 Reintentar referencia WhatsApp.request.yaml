@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/integrations/whatsapp/documents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"phone":"{{phone}}","externalReference":"msg-{{runId}}","documentType":"BOLETA","currencyCode":"CLP"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Mismo documento', () => { pm.response.to.have.status(201); pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('whatsappId')); });
+    language: text/javascript
+order: 12000

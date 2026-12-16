@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/cost-centers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{otherTenantId}},"code":"EXTRA","name":"Centro ajeno"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Centro creado', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('costCenterId', String(pm.response.json().id));
+    language: text/javascript
+order: 4000

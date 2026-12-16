@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{tenantId}},"employeeId":{{employeeId}},"title":""}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Titulo invalido rechazado', () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 7000

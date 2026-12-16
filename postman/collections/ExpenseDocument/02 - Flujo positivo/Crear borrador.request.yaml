@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{tenantId}},"employeeId":{{employeeId}},"categoryId":{{categoryId}},"folio":"F-{{runId}}","issueDate":"2026-12-13","totalAmount":12000,"vatAmount":1900,"currencyCode":"CLP","description":"Colación","documentType":"BOLETA"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      pm.expect(pm.response.json().status).to.eql('DRAFT');
+      pm.collectionVariables.set('documentId', String(pm.response.json().id));
+    language: text/javascript
+order: 1000

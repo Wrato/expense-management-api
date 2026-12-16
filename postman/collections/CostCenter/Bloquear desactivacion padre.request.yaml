@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/cost-centers/{{rootId}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"active": false}'
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 409", () => pm.response.to.have.status(409));
+    language: text/javascript
+order: 16000

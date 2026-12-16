@@ -1,0 +1,18 @@
+$kind: collection
+name: Rendiciones - ExpenseDocument API
+description: Ejecutar en orden contra LOCAL. Crea datos propios, sin IDs manuales.
+variables:
+  baseUrl: http://localhost:8080
+  runId: ""
+  tenantId: ""
+  employeeId: ""
+  categoryId: ""
+  documentId: ""
+  otherTenantId: ""
+  costCenterId: ""
+  whatsappId: ""
+  phone: ""
+scripts:
+  - type: http:beforeRequest
+    code: if (!pm.collectionVariables.get('runId')) pm.collectionVariables.set('runId', Date.now().toString());
+    language: text/javascript

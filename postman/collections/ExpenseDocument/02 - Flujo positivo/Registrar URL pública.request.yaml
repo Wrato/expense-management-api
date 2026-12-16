@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents/{{documentId}}/attachment"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"url":"https://files.example.com/boleta-{{runId}}.pdf"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 200', () => pm.response.to.have.status(200));
+      pm.expect(pm.response.json().url).to.include('https://');
+    language: text/javascript
+order: 2000

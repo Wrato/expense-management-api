@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{tenantId}},"employeeId":{{employeeId}},"categoryId":{{categoryId}},"totalAmount":1000,"currencyCode":"CLP","description":"Sin adjunto"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP 201', () => pm.response.to.have.status(201));
+      pm.collectionVariables.set('draftWithoutAttachmentId', String(pm.response.json().id));
+    language: text/javascript
+order: 1000

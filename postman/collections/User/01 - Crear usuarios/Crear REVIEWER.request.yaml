@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "tenantId": {{tenantId}},
+      "firstName": "Usuario",
+      "lastName": "REVIEWER",
+      "email": "reviewer-{{runId}}@example.com",
+      "username": "reviewer-{{runId}}",
+      "phoneE164": null,
+      "role": "REVIEWER"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 201", function () { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 2000
