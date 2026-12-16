@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/providers/{{providerId}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"active": false}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("Inactivo", () => pm.expect(pm.response.json().active).to.eql(false));
+    language: text/javascript
+order: 10000

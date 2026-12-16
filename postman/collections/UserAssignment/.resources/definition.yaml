@@ -1,0 +1,13 @@
+$kind: collection
+name: Rendiciones - User Assignment API
+description: Ejecutar en orden. tenantId debe ser activo. Cambiar runId antes de repetir. Crea usuarios ficticios y una segunda empresa. Solo desarrollo local.
+variables:
+  baseUrl: http://localhost:8080
+  tenantId: "1"
+  runId: assignment01
+  employeeId: ""
+  reviewerId: ""
+  approverId: ""
+  otherTenantId: ""
+  otherReviewerId: ""
+  assignmentId: ""

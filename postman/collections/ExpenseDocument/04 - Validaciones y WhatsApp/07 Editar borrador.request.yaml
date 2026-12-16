@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents/{{documentId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"description":"Actualizado","currencyCode":"CLP"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Borrador editado', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().description).to.eql('Actualizado'); });
+    language: text/javascript
+order: 7000

@@ -1,0 +1,7 @@
+$kind: collection
+name: Rendiciones - ProviderCategory API
+description: ""
+variables:
+  baseUrl: http://localhost:8080
+  runId: DEMO01
+  categoryId: ""

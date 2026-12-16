@@ -1,0 +1,11 @@
+$kind: collection
+name: Rendiciones - CostCenter API
+description: ""
+variables:
+  baseUrl: http://localhost:8080
+  runId: ""
+  tenantId: ""
+  otherTenantId: ""
+  rootId: ""
+  childId: ""
+  leafId: ""

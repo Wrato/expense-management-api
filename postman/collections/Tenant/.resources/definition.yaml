@@ -1,0 +1,7 @@
+$kind: collection
+id: 07877ec7-ce93-472e-99f3-9b6fc9884db3
+name: Rendiciones - Tenant API
+description: Ejecutar en LOCAL o ambiente de pruebas autorizado. Crea datos persistentes. Seleccionar environment antes de ejecutar.
+variables:
+  runId: ""
+  tenantId: ""

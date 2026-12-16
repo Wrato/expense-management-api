@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/integrations/whatsapp/documents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"phone":"{{phone}}","externalReference":"msg-{{runId}}","documentType":"BOLETA","currencyCode":"CLP"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('WhatsApp creado', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().source).to.eql('WHATSAPP'); });
+      if (pm.response.code === 201) pm.collectionVariables.set('whatsappId', String(pm.response.json().id));
+    language: text/javascript
+order: 11000

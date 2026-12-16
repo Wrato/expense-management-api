@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents/{{whatsappId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test('Tipo persistido', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().documentType).to.eql('BOLETA'); });
+    language: text/javascript
+order: 13000

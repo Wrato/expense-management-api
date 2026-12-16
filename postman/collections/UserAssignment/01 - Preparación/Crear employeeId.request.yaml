@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "tenantId": {{tenantId}},
+      "firstName": "QA",
+      "lastName": "employeeId",
+      "email": "employeeId.{{runId}}@example.com",
+      "username": "employeeId.{{runId}}",
+      "role": "EMPLOYEE"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", function () { pm.response.to.have.status(201); });
+      if (pm.response.code === 201) { pm.collectionVariables.set("employeeId", pm.response.json().id); }
+    language: text/javascript
+order: 1000

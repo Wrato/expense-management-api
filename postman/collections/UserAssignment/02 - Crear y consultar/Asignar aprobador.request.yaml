@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/user-assignments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "employeeId": {{employeeId}},
+      "assignedUserId": {{approverId}},
+      "assignmentType": "APPROVER"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 201", function () { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 2000

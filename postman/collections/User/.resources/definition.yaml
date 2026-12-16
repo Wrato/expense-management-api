@@ -1,0 +1,8 @@
+$kind: collection
+name: Rendiciones - User API
+description: Pruebas locales sin autenticación. Configurar tenantId de una empresa activa. Ejecutar carpetas en orden. Cambiar runId para repetir creaciones sin duplicados.
+variables:
+  baseUrl: http://localhost:8080
+  tenantId: "1"
+  userId: "1"
+  runId: demo01

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{tenantId}},"firstName":"Prueba","lastName":"Rendicion","username":"rendicion-{{runId}}","role":"EMPLOYEE"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Empleado creado', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('employeeId', String(pm.response.json().id));
+    language: text/javascript
+order: 2000

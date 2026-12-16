@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/cost-centers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId": {{otherTenantId}}, "code": "100", "name": "Otro tenant", "parentId": null}'
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 8000

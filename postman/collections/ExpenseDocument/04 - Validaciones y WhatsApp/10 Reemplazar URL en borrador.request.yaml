@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents/{{documentId}}/attachment"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"url":"https://example.com/dos.pdf"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('URL reemplazada', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().url).to.eql('https://example.com/dos.pdf'); });
+    language: text/javascript
+order: 10000

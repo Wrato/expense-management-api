@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/user-assignments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "employeeId": {{employeeId}},
+      "assignedUserId": {{reviewerId}},
+      "assignmentType": "REVIEWER"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 409", function () { pm.response.to.have.status(409); });
+    language: text/javascript
+order: 1000

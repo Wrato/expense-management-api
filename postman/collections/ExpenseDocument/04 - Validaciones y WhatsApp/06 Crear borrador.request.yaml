@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/documents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"tenantId":{{tenantId}},"employeeId":{{employeeId}}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Borrador creado', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('documentId', String(pm.response.json().id));
+    language: text/javascript
+order: 6000

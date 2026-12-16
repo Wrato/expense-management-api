@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/providers/{{providerId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"taxId": "TEST-{{runId}}", "legalName": "Proveedor prueba {{runId}}", "categoryId": {{categoryId}}}'
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 16000

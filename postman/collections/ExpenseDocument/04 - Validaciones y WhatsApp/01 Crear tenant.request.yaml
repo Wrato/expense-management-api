@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tenants"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"legalName":"Documentos adicionales {{runId}}"}'
+scripts:
+  - type: beforeRequest
+    code: |-
+      const id = Date.now().toString();
+      pm.collectionVariables.set('runId', id);
+      pm.collectionVariables.set('phone', '+1' + id);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('Tenant creado', () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set('tenantId', String(pm.response.json().id));
+    language: text/javascript
+order: 1000

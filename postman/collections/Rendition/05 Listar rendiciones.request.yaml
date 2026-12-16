@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions?tenantId={{tenantId}}&employeeId={{employeeId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: pm.test('Listado contiene la rendicion', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().content.some(x => String(x.id) === pm.collectionVariables.get('renditionId'))).to.be.true; });
+    language: text/javascript
+order: 5000

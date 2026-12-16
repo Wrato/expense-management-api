@@ -1,0 +1,6 @@
+$kind: collection
+name: Rendiciones - Currency API
+description: ""
+variables:
+  baseUrl: http://localhost:8080
+  currencyCode: PEN
