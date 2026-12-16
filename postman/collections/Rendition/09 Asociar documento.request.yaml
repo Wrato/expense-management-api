@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions/{{renditionId}}/documents/{{documentId}}"
+method: POST
+description: Definir documentId de un documento PENDING del mismo empleado y tenant antes de ejecutar.
+order: 9000

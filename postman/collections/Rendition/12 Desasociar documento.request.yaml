@@ -1,0 +1,5 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions/{{renditionId}}/documents/{{documentId}}"
+method: DELETE
+description: Desasocia el documento sin eliminar su historial.
+order: 12000

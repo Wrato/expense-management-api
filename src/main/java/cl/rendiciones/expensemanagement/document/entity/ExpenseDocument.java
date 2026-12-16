@@ -171,6 +171,10 @@ public class ExpenseDocument {
         this.status = status;
     }
 
+    public void assignRendition(Long renditionId) {
+        this.renditionId = renditionId;
+    }
+
     @PrePersist
     protected void onCreate() {
         OffsetDateTime now = OffsetDateTime.now();

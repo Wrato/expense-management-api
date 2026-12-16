@@ -59,6 +59,98 @@ paths:
       responses:
         '200': {description: Rendición actualizada, content: {application/json: {schema: {$ref: '#/components/schemas/Rendition'}}}}
         '409': {description: Estado no editable}
+  /api/renditions/{id}/documents:
+    get:
+      summary: Listar documentos asociados
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, format: int64}}
+      responses:
+        '200': {description: Lista de documentos}
+        '404': {description: Rendición inexistente}
+  /api/renditions/{id}/documents/{documentId}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: integer, format: int64}}
+      - {name: documentId, in: path, required: true, schema: {type: integer, format: int64}}
+    post:
+      summary: Asociar documento PENDING del mismo empleado y tenant
+      responses:
+        '200': {description: Documento asociado}
+        '400': {description: Documento de otro empleado o tenant}
+        '404': {description: Rendición o documento inexistente}
+        '409': {description: Estado no permitido o documento ya asociado}
+    delete:
+      summary: Desasociar documento sin eliminarlo
+      responses:
+        '200': {description: Documento desasociado}
+        '404': {description: Asociación inexistente}
+        '409': {description: Rendición no editable}
+  /api/renditions/{id}/totals:
+    get:
+      summary: Consultar totales por moneda, sin conversión
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, format: int64}}
+      responses:
+        '200':
+          description: Totales por moneda
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    currencyCode: {type: string}
+                    documentCount: {type: integer, format: int64}
+                    totalAmount: {type: number}
+        '404': {description: Rendición inexistente}
+  /api/renditions/{id}/submit:
+    post:
+      summary: Enviar a revisión por empleado o revisor asignado
+      description: El actorId es provisional y no autentica al usuario. Requiere revisor asignado activo y documentos PENDING.
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, format: int64}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [actorId]
+              properties:
+                actorId: {type: integer, format: int64}
+      responses:
+        '200': {description: Rendición en IN_REVIEW, content: {application/json: {schema: {$ref: '#/components/schemas/Rendition'}}}}
+        '400': {description: Actor no permitido o empresa inactiva}
+        '404': {description: Rendición o usuario inexistente}
+        '409': {description: No cumple requisitos para enviar}
+  /api/renditions/{id}/approve:
+    post:
+      summary: Aprobar documentos no rechazados y la rendición
+      description: Provisional. No requiere confirmación explícita de revisión. actorId no autentica al usuario. Se requiere al menos un documento aprobado.
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, format: int64}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [actorId, rejectedDocuments]
+              properties:
+                actorId: {type: integer, format: int64}
+                rejectedDocuments:
+                  type: array
+                  items:
+                    type: object
+                    required: [documentId]
+                    properties:
+                      documentId: {type: integer, format: int64}
+                      reason: {type: string, nullable: true}
+      responses:
+        '200': {description: Rendición aprobada, content: {application/json: {schema: {$ref: '#/components/schemas/Rendition'}}}}
+        '400': {description: Actor o documentos inválidos}
+        '404': {description: Rendición o usuario inexistente}
+        '409': {description: Estado inválido o ningún documento aprobado}
 components:
   schemas:
     Rendition:

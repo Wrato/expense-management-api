@@ -26,6 +26,15 @@ public class Rendition {
         this.title = title; this.description = description;
     }
     public void update(String title, String description) { this.title = title; this.description = description; }
+    public void submit() {
+        this.status = "IN_REVIEW";
+        this.revisionRound++;
+        this.submittedAt = OffsetDateTime.now();
+    }
+    public void approve() {
+        this.status = "APPROVED";
+        this.approvedAt = OffsetDateTime.now();
+    }
     @PrePersist protected void onCreate() { createdAt = OffsetDateTime.now(); updatedAt = createdAt; }
     @PreUpdate protected void onUpdate() { updatedAt = OffsetDateTime.now(); }
     public Long getId() { return id; }

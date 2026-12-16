@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions/{{renditionId}}/totals"
+method: GET
+order: 11000
