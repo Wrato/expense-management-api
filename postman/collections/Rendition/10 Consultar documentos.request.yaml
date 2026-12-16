@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions/{{renditionId}}/documents"
+method: GET
+order: 10000

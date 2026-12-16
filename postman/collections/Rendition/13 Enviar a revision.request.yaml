@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions/{{renditionId}}/submit"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: '{"actorId": {{actorId}}}'
+description: Requiere documento PENDING asociado y revisor activo asignado al empleado. actorId es provisional y no autentica.
+order: 13000

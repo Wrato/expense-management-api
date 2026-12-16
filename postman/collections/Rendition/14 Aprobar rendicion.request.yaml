@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/renditions/{{renditionId}}/approve"
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: '{"actorId": {{actorId}}, "rejectedDocuments": []}'
+description: Usar actorId de un APPROVER activo asignado. Para rechazar, incluir objetos documentId y reason. Debe quedar al menos un documento aprobado.
+order: 14000
